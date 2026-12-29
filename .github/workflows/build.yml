@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: 교정 사례 시험
+        run: dotnet run -c Release --project tools/Eval -- . . cases
+      - name: 빌드
+        run: dotnet build src/App -c Release -o out
+      - name: 압축
+        shell: pwsh
+        run: |
+          Compress-Archive -Path out/* -DestinationPath CHAN-SmartType-AI.zip
+          (Get-FileHash CHAN-SmartType-AI.zip -Algorithm SHA256).Hash.ToLower() + "  CHAN-SmartType-AI.zip" | Set-Content CHAN-SmartType-AI.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CHAN-SmartType-AI
+          path: out/
+      - name: 배포
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" CHAN-SmartType-AI.zip CHAN-SmartType-AI.zip.sha256 --title "CHAN SmartType AI ${GITHUB_REF_NAME#v}" --notes "CHAN-SmartType-AI.zip을 받아 압축을 풀고 ChanSmartType.exe를 실행하세요. 전자서명이 없는 프로그램이라 Windows가 경고를 띄울 수 있습니다."

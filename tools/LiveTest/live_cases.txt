@@ -1,0 +1,92 @@
+# 상태: A=영문, C=영문+CapsLock, S=영문에서 Shift를 누른 채, 한=한글
+A	dkssudgktpdy 	안녕하세요 
+C	dkssudgktpdy 	안녕하세요 
+S	dkssudgktpdy 	안녕하세요 
+A	xptmxm 	테스트 
+C	xptmxm 	테스트 
+S	xptmxm 	테스트 
+C	dustmq 	연습 
+S	dustmq 	연습 
+A	ghkrdlsgownj 	확인해줘 
+A	gksrmf 	한글 
+A	ghltk 	회사 
+A	wjstjs 	전선 
+A	wjsdkq 	전압 
+C	gksrmf 	한글 
+A	Rhcqkx 	꽃밭 
+C	Rhcqkx 	꽃밭 
+A	dkssudgktpdy.	안녕하세요.
+한	hello 	hello 
+한	windows 	windows 
+한	excel 	excel 
+한	computer 	computer 
+한	Microsoft 	Microsoft 
+한	program 	program 
+한	dkssudgktpdy 	안녕하세요 
+한	ats 	ATS 
+한	ctts 	CTTS 
+한	mccb 	MCCB 
+한	plc 	PLC 
+한	scada 	SCADA 
+한	modbus 	MODBUS 
+한	rms 	근 
+한	atsfmf 	ATS를 
+한	plcdptj 	PLC에서 
+A	ATSfmf 	ATS를 
+A	ATSsms 	ATS는 
+A	PLCdptj 	PLC에서 
+C	ats 	ATS 
+A	ATS 	ATS 
+A	CTTS 	CTTS 
+A	ACB 	ACB 
+A	MCCB 	MCCB 
+A	MCB 	MCB 
+A	ELB 	ELB 
+A	HMI 	HMI 
+A	UPS 	UPS 
+A	BMS 	BMS 
+A	AVR 	AVR 
+A	AC 	AC 
+A	DC 	DC 
+A	RMS 	RMS 
+A	PCB 	PCB 
+A	LCD 	LCD 
+A	LED 	LED 
+A	CPU 	CPU 
+A	USB 	USB 
+A	LAN 	LAN 
+A	IP 	IP 
+A	RS485 	RS485 
+A	CTTS-801 	CTTS-801 
+A	ACD-A 	ACD-A 
+A	CHC-807 	CHC-807 
+A	hong@example.com 	hong@example.com 
+A	dkssud@example.com 	dkssud@example.com 
+A	https://www.example.com/product 	https://www.example.com/product 
+A	C:\Users\gksrmf\doc 	C:\Users\gksrmf\doc 
+A	=SUM(A1:B3)⏎	=SUM(A1:B3)⏎
+A	=VLOOKUP(gksrmf dkssud)⏎	=VLOOKUP(gksrmf dkssud)⏎
+A	220V 	220V 
+A	100kW 	100kW 
+A	50Hz 	50Hz 
+A	3rodnjf 	3개월 
+A	int gksrmf_a = 3; 	int gksrmf_a = 3; 
+A	The quick brown fox 	The quick brown fox 
+A	Slackdptj 	Slack에서 
+A	so rkqkd 	내 가방 
+A	ATS wjfcp tlgja 	ATS 절체 시험 
+A	ATS(wkehdwjfcp) 	ATS(자동절체) 
+한	zzz 	ㅋㅋㅋ 
+A	gksrmfdmf dlqfurgkrh Enter 	한글을 입력하고 Enter 
+# 실제 화면에서만 확인할 수 있는 항목. ←지우기 ⇄한영키 …1.5초 쉼 ↶Shift 두 번
+A	ghltk…dptj 	회사에서 
+A	ghltk ←dptj 	회사에서 
+A	wjsdkq…dmf cmrwjd	전압을 측정
+A	gksrmff←	한글
+A	gksrmfrkskek	한글가나다
+A	gksrmf↶ 	gksrmf 
+A	xptmxm ↶	xptmxm 
+A	dkssudgktpdy ghltk wjsdkq dustmq rjator 	안녕하세요 회사 전압 연습 검색 
+한	rtrt 	ㄳㄳ 
+한	hello windows 	hello windows 
+P	dkssudgktpdy	dkssudgktpdy

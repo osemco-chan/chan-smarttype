@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAN SmartType AI 1.1 사용설명서</title>
+<style>
+:root{--b:#004098;--ink:#1b2430;--sub:#566173;--line:#e1e6ee;--bg:#f6f8fb;--card:#fff;--soft:#eaf1fb;--y:#ffc43d}
+@media(prefers-color-scheme:dark){:root{--b:#7fb0ff;--ink:#e8ecf3;--sub:#a3adbd;--line:#2c3543;--bg:#12171f;--card:#1a212c;--soft:#1d2a40}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 "Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all}
+main{max-width:820px;margin:0 auto;padding:40px 20px 80px}h1{font-size:30px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:21px;margin:44px 0 10px;padding-top:4px}
+p{margin:8px 0}.sub{color:var(--sub)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--b);text-decoration:none;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}.tip{background:var(--soft);border-color:transparent}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:var(--card);font:14px "Malgun Gothic"}code{background:var(--soft);padding:1px 6px;border-radius:5px;font-family:Consolas,monospace}
+ol,ul{padding-left:24px}li{margin:5px 0}@media print{nav{display:none}body{background:#fff}}
+</style></head><body><main>
+<h1>CHAN SmartType AI 1.1</h1><p class="sub">한영 전환을 잊고 쳐도 알아서 고쳐 주는 Windows 프로그램 · 사용설명서</p>
+<nav><a href="#start">시작하기</a><a href="#use">사용법</a><a href="#undo">잘못 바뀌었을 때</a><a href="#words">보호 단어</a><a href="#skip">교정하지 않는 곳</a><a href="#set">설정</a><a href="#privacy">개인정보</a><a href="#limit">알아둘 점</a><a href="#trouble">문제 해결</a><a href="#license">라이선스</a></nav>
+
+<h2 id="start">시작하기</h2>
+<ol><li>프로그램 폴더의 <b>ChanSmartType.exe</b>를 두 번 누릅니다. 설치 과정은 없습니다. 설정 창은 맨 처음 한 번만 저절로 열리고, 그 뒤에는 화면에 나타나지 않고 뒤에서 동작합니다.</li>
+<li>작업표시줄 오른쪽 아래(트레이)에 <b>호랑이</b> 아이콘이 생기면 켜진 것입니다. 안 보이면 <b>∧</b> 표시를 눌러 숨은 아이콘을 확인하세요.</li>
+<li>평소처럼 글을 칩니다. 컴퓨터를 켤 때마다 자동으로 시작하려면 설정의 <b>Windows 로그인 시 자동 실행</b>을 켭니다.</li></ol>
+<div class="box tip">폴더 안의 <code>hanyoung.model</code>과 <code>사용설명서.html</code>은 프로그램과 항상 같은 폴더에 두어야 합니다.</div>
+
+<h2 id="use">사용법</h2><p>따로 할 일이 없습니다. 한영 상태를 신경 쓰지 말고 치면 됩니다.</p>
+<div class="wrap"><table><tr><th>친 것</th><th>고쳐진 결과</th><th>설명</th></tr>
+<tr><td><code>dkssudgktpdy</code></td><td>안녕하세요</td><td>영문 상태에서 한글을 친 경우. 보통 3~4키에서 바뀝니다.</td></tr>
+<tr><td><code>DUSTMQ</code></td><td>연습</td><td>Caps Lock이 켜져 있어도 됩니다. 대문자는 약어일 수 있어 5키 이상이거나 단어가 끝난 뒤에 바뀝니다.</td></tr>
+<tr><td>ㅗ디ㅣㅐ</td><td>hello</td><td>한글 상태에서 영어를 친 경우</td></tr>
+<tr><td><code>ATSfmf</code></td><td>ATS를</td><td>영문 약어 뒤의 조사만 한글로 바뀝니다.</td></tr>
+<tr><td><code>3rodnjf</code></td><td>3개월</td><td>숫자 뒤의 한글은 바꾸고 220V, 100kW 같은 단위는 그대로 둡니다.</td></tr></table></div>
+<p>교정이 끝나면 한영 상태도 함께 바뀌므로 이어서 치면 됩니다. 단어를 치고 한참 뒤에 조사를 붙여도 이어집니다.</p>
+<p><b>옆 키를 잘못 누른 오타</b>는 사전에서 맞는 단어가 하나로 또렷할 때만 고칩니다. 뜻이 달라질 수 있으면 그대로 둡니다.</p>
+
+<div class="box"><b>Word와 Excel을 쓴다면 이것부터 끄세요.</b> Office에도 자체 <b>한/영 자동 고침</b> 기능이 있어 두 프로그램이 같은 단어를 동시에 고치면 글자가 꼬일 수 있습니다. 보호 단어나 이메일도 Office가 따로 바꿔 버립니다.<br>Word와 Excel에서 각각 <b>파일 → 옵션 → 언어 교정 → 자동 고침 옵션</b>을 열고 <b>한/영 자동 고침</b>의 체크를 끕니다.</div>
+
+<h2 id="undo">잘못 바뀌었을 때</h2>
+<div class="box tip"><kbd>Shift</kbd> 키를 <b>빠르게 두 번 톡톡</b> 누르면 방금 바뀐 단어가 원래대로 돌아갑니다. 그 단어는 기억해 두고 다시 바꾸지 않습니다.</div>
+<p>지우고 <kbd>한/영</kbd>을 누른 뒤 같은 단어를 다시 쳐도 같은 효과가 있습니다. 기억한 단어는 설정의 <b>학습</b> 탭에서 볼 수 있고, 삭제하면 다시 자동교정합니다.</p>
+<p>옆 키 오타를 스스로 두 번 고치면 그 오타도 기억해 다음부터 고쳐 줍니다.</p>
+
+<h2 id="words">보호 단어</h2><p>ATS, CTTS, MCCB, CTTS-801 등 28개가 처음부터 등록되어 있습니다. 설정의 <b>보호 단어</b> 탭에서 관리합니다.</p>
+<ul><li><b>추가</b>: 단어를 쓰고 추가를 누릅니다. 쉼표나 줄바꿈으로 나누면 한꺼번에 등록됩니다.</li><li><b>수정·삭제</b>: 목록에서 고른 뒤 누릅니다. 여러 개를 고르려면 <kbd>Ctrl</kbd>을 누른 채 클릭합니다.</li><li><b>가져오기·내보내기</b>: 한 줄에 한 단어인 텍스트 파일이나 CSV를 씁니다. 다른 PC로 옮길 때 편합니다.</li></ul>
+
+<h2 id="skip">교정하지 않는 곳</h2>
+<ul><li>이메일, 홈페이지 주소, 파일 경로, <code>=</code>로 시작하는 Excel 수식, 프로그램 코드 형태의 글자</li><li>모델명·부품번호(CHC-807), 전압·전류 단위, 숫자와 영문이 섞인 규격</li><li>비밀번호 입력창, 제목에 은행·인증서·증권 등이 들어간 창</li><li>명령 프롬프트, 코드 편집기, 비밀번호 관리자, 원격 데스크톱 (설정의 <b>제외</b> 탭에서 바꿀 수 있습니다)</li><li>관리자 권한으로 실행한 프로그램, 그리고 비밀번호 창인지 확인할 수 없는 입력창</li><li>한컴 한글의 문서 본문: 자체 입력기를 써서 지금 한글인지 영문인지 Windows에 알려 주지 않습니다. 잘못 고치면 글이 망가지므로 교정하지 않습니다.</li></ul>
+<div class="box"><b>금융·보안 프로그램은 직접 추가하세요.</b> 프로그램을 켜 둔 상태에서 설정 → 제외 → 목록에서 고르고 추가를 누르면 됩니다.</div>
+
+<h2 id="set">설정</h2><p>트레이 아이콘을 왼쪽 클릭하거나 ChanSmartType.exe를 한 번 더 실행하면 설정 창이, 오른쪽 클릭하면 켜기/끄기·설명서·종료 메뉴가 열립니다. 꺼진 상태에서는 아이콘이 회색입니다.</p>
+<div class="wrap"><table><tr><th>항목</th><th>끄면</th></tr><tr><td>영문을 한글로 / 한글을 영문으로</td><td>그 방향은 바꾸지 않습니다.</td></tr><tr><td>3~4키에서 바로 교정</td><td>스페이스나 문장부호로 단어가 끝난 뒤에만 바꿉니다. 입력 중 글자가 바뀌는 것이 불편할 때 끄세요.</td></tr><tr><td>옆 키를 잘못 누른 오타 교정</td><td>한영만 고치고 오타는 그대로 둡니다.</td></tr></table></div>
+
+<h2 id="privacy">개인정보</h2><ul><li>모든 처리는 이 PC 안에서 끝나며 인터넷에 접속하는 기능이 없습니다.</li><li>입력한 문장과 키 기록을 파일로 남기지 않습니다. 지금 치는 단어와 바로 앞 단어만 잠깐 메모리에 둡니다.</li><li>저장하는 것은 설정, 보호 단어, 제외 프로그램, 직접 취소한 단어, 반복한 오타뿐입니다. 위치: <code>%APPDATA%\CHAN SmartType\settings.json</code></li><li>클립보드를 쓰지 않으며 관리자 권한을 요구하지 않습니다.</li></ul>
+
+<h2 id="limit">알아둘 점</h2><ul><li>두벌식 자판과 Windows 기본 한국어 입력기를 기준으로 만들었습니다. 세벌식은 지원하지 않습니다.</li><li>한 글자만 친 단어, 그리고 양쪽 다 말이 되는 짧은 단어(<code>so</code>=내, <code>go</code>=해, <code>to</code>=새)는 앞뒤 단어로 추측하므로 틀릴 수 있습니다.</li><li>3글자 이하 대문자(예: <code>TN</code>=수)는 약어일 수 있어 앞 단어가 한글일 때만 바꿉니다.</li><li>한글 상태에서는 대소문자가 화면에 보이지 않으므로 Shift나 Caps Lock을 쓴 경우만 대문자로 되돌립니다. 보호 단어는 등록한 표기로 바꿉니다.</li></ul>
+
+<h2 id="trouble">문제 해결</h2>
+<div class="wrap"><table><tr><th>증상</th><th>확인할 것</th></tr>
+<tr><td>처음 실행할 때 파란색 "Windows의 PC 보호" 창이 뜬다</td><td>전자서명이 없는 프로그램이라 나오는 정상적인 안내입니다. 출처가 확실한 파일인지 확인한 뒤 결정하세요. 보안 기능을 끄지는 마세요.</td></tr>
+<tr><td>백신이나 회사 보안 프로그램이 막는다</td><td>키 입력을 감지하는 방식 때문에 의심받을 수 있습니다. 회사 보안 담당자에게 프로그램 등록을 요청하세요.</td></tr>
+<tr><td>특정 프로그램에서만 교정이 안 된다</td><td>그 프로그램 창을 띄운 채 설정 창 위쪽의 상태 문구를 보면 쉬는 이유가 나옵니다. 제외 목록에 있는지, 관리자 권한으로 실행됐는지도 확인하세요.</td></tr>
+<tr><td>아무 데서도 교정이 안 된다</td><td>트레이 아이콘이 회색인지, 입력 언어가 한국어(Microsoft 입력기)인지 확인하세요.</td></tr>
+<tr><td>완전히 지우고 싶다</td><td>자동 실행을 끄고 트레이에서 종료한 뒤 프로그램 폴더와 <code>%APPDATA%\CHAN SmartType</code> 폴더를 삭제합니다.</td></tr></table></div>
+
+<h2 id="license">라이선스</h2><p>언어 판정 엔진은 <a href="https://github.com/jaeheeko/auto-hanyoung-ime">auto-hanyoung-ime</a>(MIT, © 2026 Jerry Ko)를 Windows용으로 옮긴 것입니다. 언어 모델 <code>hanyoung.model</code>은 같은 저장소에서 배포한 파일을 압축한 것이며 CC BY-SA 4.0을 따릅니다. 학습 자료: NSMC(CC0), KorNLI·KLUE YNAT·FrequencyWords·Stack Overflow 태그(CC BY-SA 4.0), GitHub Linguist(MIT). 전문은 함께 들어 있는 <code>라이선스.txt</code>에 있습니다.</p>
+</main></body></html>
