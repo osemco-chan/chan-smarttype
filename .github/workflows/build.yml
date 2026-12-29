@@ -20,6 +20,14 @@ jobs:
         run: dotnet run -c Release --project tools/Eval -- . . cases
       - name: 빌드
         run: dotnet build src/App -c Release -o out
+      - name: 실행 확인
+        shell: pwsh
+        run: |
+          $p = Start-Process out/ChanSmartType.exe -PassThru
+          foreach ($i in 1..20) { Start-Sleep 1; $p.Refresh(); if ($p.HasExited -or $p.MainWindowTitle) { break } }
+          "창 제목: $($p.MainWindowTitle)"
+          if ($p.HasExited -or $p.MainWindowTitle -notmatch '^CHAN SmartType AI \d') { throw '설정 창이 열리지 않았습니다' }
+          Stop-Process -Id $p.Id
       - name: 압축
         shell: pwsh
         run: |
@@ -34,4 +42,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" CHAN-SmartType-AI.zip CHAN-SmartType-AI.zip.sha256 --title "CHAN SmartType AI ${GITHUB_REF_NAME#v}" --notes "CHAN-SmartType-AI.zip을 받아 압축을 풀고 ChanSmartType.exe를 실행하세요. 전자서명이 없는 프로그램이라 Windows가 경고를 띄울 수 있습니다."
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "CHAN SmartType AI ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" CHAN-SmartType-AI.zip CHAN-SmartType-AI.zip.sha256 --clobber
